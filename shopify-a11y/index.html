@@ -226,12 +226,29 @@
     .spec-row dt { color: var(--text-muted); }
     .spec-row dd { margin: 0; color: var(--text-ink); text-align: right; }
     .tag-ok { color: var(--accent); font-weight: 500; }
-    .demo-note a { color: var(--accent); }
-    .demo-note {
-      margin-top: 16px;
+    .demo-video-wrap {
+      margin: 16px 0 0;
       padding-top: 16px;
       border-top: 1px solid var(--border-rule);
-      font-size: 13px;
+    }
+    .demo-video-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .demo-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--text-ink);
+      border: 1px solid var(--border-rule);
+      border-radius: 2px;
+    }
+    .demo-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--text-muted);
     }
 
@@ -502,10 +519,27 @@
               <dd>Séparées + tickets éditeurs</dd>
             </div>
           </dl>
-          <!-- DEMO_VIDEO: insérer la démo avant/après 40s ici (voir audit_projet_3/04_reste_a_faire.md) -->
-          <p class="demo-note">
-            Démo avant/après de 40 s envoyée sur demande par email à <a href="mailto:pierre@signalcraftapps.com?subject=Demo%20avant%20apres%20Shopify">pierre@signalcraftapps.com</a>.
-          </p>
+          <figure class="demo-video-wrap">
+            <div class="demo-video-head">
+              <span class="mono-label">Démo avant / après</span>
+              <span class="mono-label num">42 s · 1080p</span>
+            </div>
+            <video
+              class="demo-video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="/shopify-a11y/assets/demo-impulse-poster.jpg"
+              aria-label="Démonstration vidéo avant et après du parcours clavier sur le thème Shopify Impulse"
+            >
+              <source src="/shopify-a11y/assets/demo_impulse_before_after_40s_1080p.mp4" type="video/mp4" />
+              Votre navigateur ne supporte pas la lecture vidéo HTML5.
+              <a href="/shopify-a11y/assets/demo_impulse_before_after_40s_1080p.mp4">Télécharger la vidéo (MP4)</a>.
+            </video>
+            <figcaption class="demo-caption">
+              Thème Shopify Impulse (natif vs kit <code>sc-a11y-*</code>) : déblocage du tiroir panier au clavier et retour du focus sur <code>Escape</code>.
+            </figcaption>
+          </figure>
         </aside>
       </div>
     </section>

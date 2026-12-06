@@ -226,12 +226,29 @@
     .spec-row dt { color: var(--text-muted); }
     .spec-row dd { margin: 0; color: var(--text-ink); text-align: right; }
     .tag-ok { color: var(--accent); font-weight: 500; }
-    .demo-note a { color: var(--accent); }
-    .demo-note {
-      margin-top: 16px;
+    .demo-video-wrap {
+      margin: 16px 0 0;
       padding-top: 16px;
       border-top: 1px solid var(--border-rule);
-      font-size: 13px;
+    }
+    .demo-video-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .demo-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--text-ink);
+      border: 1px solid var(--border-rule);
+      border-radius: 2px;
+    }
+    .demo-caption {
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.45;
       color: var(--text-muted);
     }
 
@@ -502,10 +519,27 @@
               <dd>Separated + vendor tickets</dd>
             </div>
           </dl>
-          <!-- DEMO_VIDEO: insert 40s before/after demo here (see audit_projet_3/04_reste_a_faire.md) -->
-          <p class="demo-note">
-            40s before/after demo clip sent on request via <a href="mailto:pierre@signalcraftapps.com?subject=Shopify%20Before%20After%20Demo">pierre@signalcraftapps.com</a>.
-          </p>
+          <figure class="demo-video-wrap">
+            <div class="demo-video-head">
+              <span class="mono-label">Before / After Demo</span>
+              <span class="mono-label num">42s · 1080p</span>
+            </div>
+            <video
+              class="demo-video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="/shopify-a11y/assets/demo-impulse-poster.jpg"
+              aria-label="Before and after keyboard navigation demo on the Shopify Impulse theme"
+            >
+              <source src="/shopify-a11y/assets/demo_impulse_before_after_40s_1080p.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+              <a href="/shopify-a11y/assets/demo_impulse_before_after_40s_1080p.mp4">Download the MP4 demo</a>.
+            </video>
+            <figcaption class="demo-caption">
+              Shopify Impulse theme (native vs <code>sc-a11y-*</code> kit): cart drawer keyboard trap resolved and focus restored on <code>Escape</code>.
+            </figcaption>
+          </figure>
         </aside>
       </div>
     </section>
