@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify OS 2.0 Keyboard Remediation (EAA / BFSG) | SignalCraft Apps</title>
+  <meta name="description" content="Fix Shopify OS 2.0 keyboard purchase blockers (variant swatches, cart drawer, modals, focus) in 48 business hours on an isolated duplicate theme, with before/after video proof and no overlay." />
+  <link rel="canonical" href="https://signalcraftapps.com/shopify-a11y/en/" />
+  <link rel="alternate" hreflang="en" href="https://signalcraftapps.com/shopify-a11y/en/" />
+  <link rel="alternate" hreflang="fr" href="https://signalcraftapps.com/shopify-a11y/" />
+  <link rel="alternate" hreflang="x-default" href="https://signalcraftapps.com/shopify-a11y/en/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #FAF8F5;
+      --bg-linen: #F2EFE9;
+      --border-rule: #DED9CE;
+      --border-strong: #B8B2A6;
+      --text-ink: #121211;
+      --text-muted: #57554F;
+      --accent: #1E3A2F;
+      --accent-hover: #152921;
+      --alert: #7A1C1C;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text-ink);
+      color: var(--bg-paper);
+      padding: 12px 16px;
+      font: 500 13px/1 var(--font-mono);
+      text-decoration: none;
+      z-index: 100;
+    }
+    .skip-link:focus-visible {
+      left: 16px;
+      top: 16px;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+
+    header {
+      border-bottom: 1px solid var(--border-rule);
+      background: var(--bg-paper);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .nav-links a:hover { color: var(--text-ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 2px;
+      font: 500 14px/1 var(--font-sans);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1), color 140ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-paper);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-ink);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-linen);
+      border-color: var(--text-ink);
+    }
+
+    .hero {
+      padding: 80px 0 96px;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .hero-copy { grid-column: span 7; }
+    .hero-panel {
+      grid-column: span 5;
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 24px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 16px 0 24px;
+      color: var(--text-ink);
+    }
+    .lead {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-ink);
+      max-width: 60ch;
+      margin: 0 0 16px;
+    }
+    .sub-lead {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin: 0 0 32px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-rule);
+      margin-bottom: 16px;
+    }
+    .spec-list { margin: 0; padding: 0; }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-row dt { color: var(--text-muted); }
+    .spec-row dd { margin: 0; color: var(--text-ink); text-align: right; }
+    .tag-ok { color: var(--accent); font-weight: 500; }
+    .demo-note a { color: var(--accent); }
+    .demo-note {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-rule);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    section.block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 32px;
+    }
+    .section-meta { grid-column: span 4; }
+    .section-body { grid-column: span 8; }
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 12px 0 16px;
+    }
+    .section-meta p.desc {
+      color: var(--text-muted);
+      max-width: 38ch;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg-linen);
+      border-top: 1px solid var(--border-rule);
+      border-bottom: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border-rule);
+      vertical-align: top;
+      color: var(--text-ink);
+    }
+    td.muted { color: var(--text-muted); }
+    code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-linen); padding: 1px 5px; border: 1px solid var(--border-rule); border-radius: 2px; }
+
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-rule);
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+      padding-top: 4px;
+    }
+    .step-item h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .step-item p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 60ch;
+      font-size: 15px;
+    }
+
+    .pricing-list {
+      border-top: 1px solid var(--border-rule);
+    }
+    .pricing-row {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-rule);
+      align-items: start;
+    }
+    .price-val {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text-ink);
+    }
+    .price-unit {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pricing-row h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .pricing-row p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 54ch;
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .scope-box {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-rule);
+      padding: 24px;
+    }
+    .scope-box h3 {
+      margin: 8px 0 12px;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .scope-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .scope-box li { margin-bottom: 8px; }
+    .scope-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-ink);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-rule);
+    }
+    .faq-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .faq-item p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 64ch;
+    }
+
+    footer {
+      padding: 48px 0 64px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text-ink); text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .hero { padding: 48px 0 64px; }
+      section.block { padding: 56px 0; }
+      .hero-copy, .hero-panel, .section-meta, .section-body { grid-column: span 12; }
+      .pricing-row { grid-template-columns: 1fr; }
+      .scope-grid { grid-template-columns: 1fr; }
+      .step-item { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        SignalCraft Apps
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#comparison">Overlay vs Code</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="/shopify-a11y/" lang="fr">Français</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="mono-label">01 / Shopify OS 2.0 Keyboard Remediation (EAA / BFSG)</p>
+          <h1>Fix keyboard checkout blockers in your Shopify theme, with zero live risk.</h1>
+          <p class="lead">
+            We fix keyboard purchase blockers (variant swatches, cart drawer, modals, focus visibility) in 48 hours directly inside an isolated duplicate copy of your Shopify OS 2.0 theme, backed by before/after video proof, with no overlay widgets and zero risk to your live storefront.
+          </p>
+          <p class="sub-lead">
+            Built for Shopify agencies (white-label delivery) and merchants subject to EAA / BFSG.
+          </p>
+          <div class="cta-row">
+            <a href="mailto:pierre@signalcraftapps.com?subject=Shopify%20Keyboard%20Sprint" class="btn btn-primary">Request a Sprint or demo</a>
+            <a href="#pricing" class="btn btn-outline">View pricing</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Deliverable summary">
+          <div class="panel-head">
+            <span class="mono-label">OS 2.0 Keyboard Sprint</span>
+            <span class="mono-label">48 business hours</span>
+          </div>
+          <dl class="spec-list num">
+            <div class="spec-row">
+              <dt>Workspace</dt>
+              <dd class="tag-ok">Unpublished duplicate theme</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Isolated modules</dt>
+              <dd>assets &amp; snippets sc-a11y-*</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Acceptance check</dt>
+              <dd>60s Preview keyboard QA</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Third-party apps</dt>
+              <dd>Separated + vendor tickets</dd>
+            </div>
+          </dl>
+          <!-- DEMO_VIDEO: insert 40s before/after demo here (see audit_projet_3/04_reste_a_faire.md) -->
+          <p class="demo-note">
+            40s before/after demo clip sent on request via <a href="mailto:pierre@signalcraftapps.com?subject=Shopify%20Before%20After%20Demo">pierre@signalcraftapps.com</a>.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="comparison" class="block">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">02 / JS Overlay vs Theme Code</p>
+          <h2>Why an overlay widget does not fix the cart flow.</h2>
+          <p class="desc">Accessibility toolbars sit on top of the page without fixing Liquid markup or cart drawer focus management.</p>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Technical area</th>
+                  <th>JS Overlay Widget</th>
+                  <th>Theme Keyboard Sprint</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>What changes</td>
+                  <td class="muted">External toolbar script layered over the DOM</td>
+                  <td>Dedicated files in a duplicate theme (<code>sc-a11y-*</code> + <code>header.liquid</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>&lt;div&gt;</code> variant swatches</td>
+                  <td class="muted">Often skipped: not activatable via <code>Enter</code> or <code>Space</code></td>
+                  <td>Button role, <code>tabindex="0"</code>, <code>Enter</code>/<code>Space</code> activation, synced <code>aria-pressed</code></td>
+                </tr>
+                <tr>
+                  <td>Cart drawer focus</td>
+                  <td class="muted">Focus stays behind the backdrop or cannot reach Checkout</td>
+                  <td>Focus moves into drawer, cycles on <code>Tab</code>, closes on <code>Escape</code> and restores trigger</td>
+                </tr>
+                <tr>
+                  <td>Cost structure</td>
+                  <td class="muted">Recurring monthly SaaS (USD 59 to 479/month)</td>
+                  <td class="num">One-time fee (<code>350 EUR ex-VAT</code> agency / <code>490 EUR ex-VAT</code> direct)</td>
+                </tr>
+                <tr>
+                  <td>When you stop paying</td>
+                  <td class="muted">Toolbar disappears immediately</td>
+                  <td>Code remains in your Shopify theme with no external dependency</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="before-after" class="block">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">03 / What Gets Fixed</p>
+          <h2>Keyboard purchase flow before and after remediation.</h2>
+          <p class="desc">Every critical step from landing on the homepage to reaching Checkout is verified without a mouse.</p>
+        </div>
+        <div class="section-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Journey step</th>
+                  <th>Before remediation</th>
+                  <th>After Sprint on duplicate theme</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Page entry (<code>Tab</code> x1)</td>
+                  <td class="muted">25 to 60 header links to tab through, no <code>:focus-visible</code> outline</td>
+                  <td>Visible "Skip to content" link on first <code>Tab</code> plus crisp <code>:focus-visible</code> ring</td>
+                </tr>
+                <tr>
+                  <td>2. Header &amp; navigation</td>
+                  <td class="muted">SVG icon buttons (search, account, cart) with no accessible label</td>
+                  <td>Localized <code>aria-label</code> attributes added in <code>sections/header.liquid</code></td>
+                </tr>
+                <tr>
+                  <td>3. Product page</td>
+                  <td class="muted">Unreachable <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code> swatches, CTA sometimes below <code>4.5:1</code></td>
+                  <td>Keyboard-operable swatches and CTA contrast tuned to <code>>= 4.5:1</code></td>
+                </tr>
+                <tr>
+                  <td>4. Cart drawer</td>
+                  <td class="muted">Focus trapped behind drawer, <code>Escape</code> does not close it</td>
+                  <td>Focus confined inside drawer, <code>Escape</code> closes and returns focus to trigger</td>
+                </tr>
+                <tr>
+                  <td>5. Third-party apps</td>
+                  <td class="muted">Unclear boundary between theme code and external app widgets</td>
+                  <td>Documented split: safe CSS overrides + ready-to-send vendor support tickets</td>
+                </tr>
+                <tr>
+                  <td>6. Live store risk</td>
+                  <td class="muted">Fear of breaking production theme or mobile checkout</td>
+                  <td>100% delivered on an unpublished duplicate theme for Preview testing first</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol" class="block">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">04 / Zero-Risk Protocol</p>
+          <h2>Three steps before anything goes live.</h2>
+          <p class="desc">Your published production theme stays untouched throughout the process.</p>
+        </div>
+        <div class="section-body">
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">STEP 01</span>
+              <div>
+                <h3>Isolated copy</h3>
+                <p>Work happens on your exported theme <code>.zip</code> or an unpublished duplicate theme via a Collaborator account scoped strictly to Themes.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">STEP 02</span>
+              <div>
+                <h3>Modular integration</h3>
+                <p>Integration of isolated <code>sc-a11y-*</code> modules, missing <code>aria-label</code> attributes, and CTA contrast adjustments, delivered with a clean <code>git diff</code> and third-party app split.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">STEP 03</span>
+              <div>
+                <h3>60-second Preview keyboard test</h3>
+                <p>You open the Shopify Preview link and walk from homepage to Checkout using only <code>Tab</code>, <code>Enter</code>, <code>Space</code>, and <code>Escape</code> before clicking Publish.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="block">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">05 / Fixed Pricing</p>
+          <h2>Delivered in 48 business hours on a duplicate theme.</h2>
+          <p class="desc">No subscriptions. Orders start via email once Liquid scope is confirmed.</p>
+        </div>
+        <div class="section-body">
+          <div class="pricing-list">
+            <div class="pricing-row">
+              <div class="num">
+                <span class="price-val">350 €</span>
+                <span class="price-unit">ex-VAT / store</span>
+              </div>
+              <div>
+                <h3>Shopify Agency Partner</h3>
+                <p>White-label delivery: verified keyboard audit, modular fixes on duplicate theme, before/after video, unbranded HTML/PDF report, and vendor tickets for third-party apps.</p>
+              </div>
+              <div>
+                <a href="mailto:pierre@signalcraftapps.com?subject=Agency%20Partner%20Sprint%20350%20EUR" class="btn btn-primary">Book a slot</a>
+              </div>
+            </div>
+
+            <div class="pricing-row">
+              <div class="num">
+                <span class="price-val">490 €</span>
+                <span class="price-unit">ex-VAT one-time</span>
+              </div>
+              <div>
+                <h3>Direct Merchant</h3>
+                <p>Full technical remediation delivered on an unpublished duplicate of your OS 2.0 theme, before/after video proof, and timestamped technical log.</p>
+              </div>
+              <div>
+                <a href="mailto:pierre@signalcraftapps.com?subject=Direct%20Merchant%20Sprint%20490%20EUR" class="btn btn-outline">Request audit</a>
+              </div>
+            </div>
+
+            <div class="pricing-row">
+              <div class="num">
+                <span class="price-val">90 €</span>
+                <span class="price-unit">ex-VAT 100% credited</span>
+              </div>
+              <div>
+                <h3>Video Diagnostic &amp; Action Plan</h3>
+                <p>Full keyboard journey recording of your store with Theme Liquid vs Third-Party App separation and exact scope estimate. Credited in full toward a Sprint.</p>
+              </div>
+              <div>
+                <a href="mailto:pierre@signalcraftapps.com?subject=Video%20Diagnostic%20Shopify%2090%20EUR" class="btn btn-outline">Request diagnostic</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope" class="block">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">06 / Boundaries &amp; Guarantee</p>
+          <h2>Clear scope and risk reversal.</h2>
+        </div>
+        <div class="section-body">
+          <div class="scope-grid">
+            <div class="scope-box">
+              <p class="mono-label">Honest boundaries</p>
+              <h3>What this Sprint does not cover</h3>
+              <ul>
+                <li>Does not guarantee 100% EAA / BFSG / ADA compliance (editorial content, video captions, downloadable PDFs, and semantic image alt authoring are out of scope).</li>
+                <li>Does not modify Shopify's locked native <code>/checkout</code> flow (outside custom Shopify Plus Checkout UI Extensions).</li>
+                <li>Does not rewrite obfuscated third-party app JavaScript (Rebuy, Klaviyo, UpCart, Kaching): handled via safe CSS overrides and vendor tickets, or disqualified upfront.</li>
+                <li>Does not provide a legal certificate or immunity against claims or Abmahnungen.</li>
+              </ul>
+            </div>
+
+            <div class="scope-box">
+              <p class="mono-label">60-second guarantee</p>
+              <h3>Preview verification before publishing</h3>
+              <p>
+                Before publishing the duplicate theme, you run the keyboard-only check on Shopify Preview (homepage, variant selection, add to cart, Checkout reachability, Escape close). If any Liquid keyboard blocker within the agreed scope remains unresolved after 48 business hours, the Sprint is refunded in full (or unbilled for an agency pilot).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="block" style="border-bottom:none;">
+      <div class="wrap section-grid">
+        <div class="section-meta">
+          <p class="mono-label">07 / FAQ</p>
+          <h2>Common technical questions.</h2>
+        </div>
+        <div class="section-body">
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>We already pay for UserWay / Eye-Able / accessiBe. Are we covered?</h3>
+              <p>Overlays add a visual toolbar, but they do not replace non-focusable <code>&lt;div&gt;</code> variant controls or fix cart drawer focus traps in Liquid. A short 20-second video on your store shows immediately whether keyboard checkout is still blocked.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Do we have to grant full store Collaborator access?</h3>
+              <p>No. Either send the exported theme <code>.zip</code>, or restrict Collaborator permissions strictly to Themes. All changes happen on an unpublished duplicate copy.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Does this guarantee we will never receive an Abmahnung or lawsuit?</h3>
+              <p>No single technical patch can guarantee 100% legal immunity. What it does is remove the core keyboard checkout blockers prioritized in audits and give you a dated record of code fixes.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Will a Dawn or Impulse theme update overwrite these fixes?</h3>
+              <p>JavaScript, CSS, and snippets are isolated in dedicated <code>sc-a11y-*</code> files. When updating a theme, copying those 4 files and restoring the <code>{% render %}</code> lines in <code>theme.liquid</code> takes under 5 minutes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>SignalCraft Apps</strong> / Shopify OS 2.0 Keyboard Remediation
+      </div>
+      <div class="footer-links">
+        <a href="/">SignalCraft Home</a>
+        <a href="/shopify-a11y/" lang="fr">Version française</a>
+        <a href="mailto:pierre@signalcraftapps.com">pierre@signalcraftapps.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
