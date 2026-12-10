@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Simulateur de devis — Jardins des Alpes (Démonstration)</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link href="/fonts/fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="calc-card" id="calcCard" aria-live="polite">
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <header class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-mark" id="brandMark" aria-hidden="true">JA</div>
+          <div class="brand-text">
+            <div class="brand-name" id="brandName">Jardins des Alpes</div>
+            <div class="brand-meta" id="brandMeta">Grenoble (38) · Estimation indicative</div>
+          </div>
+        </div>
+        <div class="step-badge" id="stepBadge">ÉTAPE 01 / 05</div>
+      </header>
+
+      <section class="step-body" id="stepBody">
+        <!-- Injecté dynamiquement par app.js -->
+      </section>
+
+      <footer class="action-bar" id="actionBar">
+        <button type="button" class="btn btn-secondary" id="btnBack">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M10.5 3.5L6 8l4.5 4.5" stroke-linecap="square" />
+          </svg>
+          <span>Retour</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btnNext">
+          <span>Continuer</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M5.5 3.5L10 8l-4.5 4.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </footer>
+    </main>
+
+    <p class="shell-note" id="shellNote">
+      Simulation de démonstration (entreprise fictive) · Sans engagement
+    </p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
