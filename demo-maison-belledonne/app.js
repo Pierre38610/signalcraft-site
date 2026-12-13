@@ -335,7 +335,7 @@
             <span class="option-content">
               <div class="option-top">
                 <span class="option-code">0${idx + 1} / FORMULE</span>
-                <span class="option-price-tag">${f.minPerGuest} a ${f.maxPerGuest} € ${ev.taxLabel}/pers.</span>
+                <span class="option-price-tag">${f.minPerGuest} à ${f.maxPerGuest} € ${ev.taxLabel}/pers.</span>
               </div>
               <span class="option-title">${escapeHtml(f.label)}</span>
               <span class="option-desc">${escapeHtml(f.subtitle)}</span>
@@ -348,8 +348,8 @@
 
     els.stepBody.innerHTML = `
       <p class="step-kicker">03 / FORMAT CULINAIRE</p>
-      <h1 class="step-title">Quelle formule correspond a votre réception ?</h1>
-      <p class="step-lead">Les menus sont ajustes ensemble sur place selon les produits de saison.</p>
+      <h1 class="step-title">Quelle formule correspond à votre réception ?</h1>
+      <p class="step-lead">Les menus sont ajustés ensemble sur place selon les produits de saison.</p>
       <div class="option-list">${items}</div>
     `;
 
@@ -368,7 +368,7 @@
     const modesHtml = cfg.serviceModes
       .map((s) => {
         const selected = state.serviceModeId === s.id ? "is-selected" : "";
-        const priceTag = s.maxPerGuest > 0 ? `+${s.minPerGuest} a ${s.maxPerGuest} € ${ev.taxLabel}/pers.` : "Inclus";
+        const priceTag = s.maxPerGuest > 0 ? `+${s.minPerGuest} à ${s.maxPerGuest} € ${ev.taxLabel}/pers.` : "Inclus";
         return `
           <button type="button" class="option-card ${selected}" data-service-id="${s.id}">
             <span class="option-icon">${getIconSvg(s.icon)}</span>
@@ -394,7 +394,7 @@
             <span class="option-content">
               <div class="option-top">
                 <span class="option-code">OPTION FACULTATIVE</span>
-                <span class="option-price-tag">+${o.minPerGuest} a ${o.maxPerGuest} € ${ev.taxLabel}/pers.</span>
+                <span class="option-price-tag">+${o.minPerGuest} à ${o.maxPerGuest} € ${ev.taxLabel}/pers.</span>
               </div>
               <span class="option-title">${escapeHtml(o.label)}</span>
               <span class="option-desc">${escapeHtml(o.subtitle)}</span>
@@ -408,7 +408,7 @@
     els.stepBody.innerHTML = `
       <p class="step-kicker">04 / SERVICE ET OPTIONS</p>
       <h1 class="step-title">De quel accompagnement avez-vous besoin ?</h1>
-      <p class="step-lead">Choisissez entre une livraison simple ou une equipe complete en salle.</p>
+      <p class="step-lead">Choisissez entre une livraison simple ou une équipe complète en salle.</p>
       <div class="option-list">${modesHtml}</div>
       <div class="section-sub-label">Options complémentaires</div>
       <div class="option-list">${optsHtml}</div>
@@ -442,7 +442,7 @@
     els.stepBody.innerHTML = `
       <p class="step-kicker">05 / COORDONNÉES</p>
       <h1 class="step-title">Où envoyer votre estimation ?</h1>
-      <p class="step-lead">Votre fourchette s'affiche aussitôt apres validation. ${escapeHtml(c.name)} vous confirme sa disponibilité sur cette date.</p>
+      <p class="step-lead">Votre fourchette s'affiche aussitôt après validation. ${escapeHtml(c.name)} vous confirme sa disponibilité sur cette date.</p>
       <div class="form-grid">
         <div class="field">
           <label for="fFirstName">Prénom *</label>
@@ -495,15 +495,15 @@
 
     const leadPreview = DEMO
       ? `
-      <div class="démo-lead-box">
+      <div class="demo-lead-box">
         <p class="step-kicker" style="margin-bottom:0;color:var(--text-ink);">APERÇU DE LA FICHE REÇUE PAR ${escapeHtml(cfg.company.name.toUpperCase())}</p>
         <pre>Événement : ${escapeHtml(ev.label)}
-Date visee : ${escapeHtml(dateStr)}
+Date visée : ${escapeHtml(dateStr)}
 Convives : ${state.guests} personnes
 Formule : ${escapeHtml(fmt.label)}
 Service : ${escapeHtml(srv.label)}
 Options : ${escapeHtml(optsLabel)}
-Fourchette affichée : ${formatEuro(r.low)} a ${formatEuro(r.high)} ${r.tax}
+Fourchette affichée : ${formatEuro(r.low)} à ${formatEuro(r.high)} ${r.tax}
 Contact : ${escapeHtml(state.lead.firstName)} · ${escapeHtml(state.lead.phone)} · CP ${escapeHtml(state.lead.postalCode)}${state.lead.email ? " · " + escapeHtml(state.lead.email) : ""}</pre>
       </div>`
       : "";
@@ -512,7 +512,7 @@ Contact : ${escapeHtml(state.lead.firstName)} · ${escapeHtml(state.lead.phone)}
       <div class="result-panel">
         <p class="result-kicker">FOURCHETTE INDICATIVE (${r.tax})</p>
         <p class="result-range">${formatEuro(r.low)} - ${formatEuro(r.high)} ${r.tax}</p>
-        <p class="result-per-guest">Soit ${r.perLow} a ${r.perHigh} € ${r.tax} par convive (${state.guests} personnes)</p>
+        <p class="result-per-guest">Soit ${r.perLow} à ${r.perHigh} € ${r.tax} par convive (${state.guests} personnes)</p>
       </div>
       <dl class="summary-list">
         <div class="summary-row"><dt>Événement</dt><dd>${escapeHtml(ev.label)}</dd></div>
@@ -537,10 +537,10 @@ Contact : ${escapeHtml(state.lead.firstName)} · ${escapeHtml(state.lead.phone)}
 
   function validateLead() {
     const errs = {};
-    if (!state.lead.firstName.trim()) errs.firstName = "Merci d'indiquer votre prenom.";
+    if (!state.lead.firstName.trim()) errs.firstName = "Merci d'indiquer votre prénom.";
     const digits = state.lead.phone.replace(/\D/g, "");
-    if (digits.length < 10) errs.phone = "Numero a 10 chiffres requis.";
-    if (!/^\d{5}$/.test(state.lead.postalCode.trim())) errs.postalCode = "Code postal a 5 chiffres requis.";
+    if (digits.length < 10) errs.phone = "Numéro à 10 chiffres requis.";
+    if (!/^\d{5}$/.test(state.lead.postalCode.trim())) errs.postalCode = "Code postal à 5 chiffres requis.";
     if (!state.lead.rgpd) errs.rgpd = "Merci de cocher la case d'accord.";
     state.errors = errs;
     return Object.keys(errs).length === 0;
@@ -565,9 +565,9 @@ Contact : ${escapeHtml(state.lead.firstName)} · ${escapeHtml(state.lead.phone)}
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: cfg.demoNotify.accessKey,
-            subject: `Démo testee - ${cfg.company.name}`,
+            subject: `Démo testée - ${cfg.company.name}`,
             from_name: "SignalCraft Démo",
-            message: `Démo testee pour ${cfg.company.name} (${ev.label}, ${state.guests} pers.).`
+            message: `Démo testée pour ${cfg.company.name} (${ev.label}, ${state.guests} pers.).`
           })
         }).catch(() => {});
       }

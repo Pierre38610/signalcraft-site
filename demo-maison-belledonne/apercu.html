@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Apercu video - Simulateur traiteur</title>
+  <link href="./fonts/fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .video-wrap {
+      background-color: #121211;
+      border: 1px solid var(--border-rule);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 520px;
+      background: #121211;
+    }
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cta-link {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="calc-card">
+      <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+      <header class="brand-bar">
+        <div class="brand-identity">
+          <div class="brand-mark" id="brandMark" aria-hidden="true">TR</div>
+          <div class="brand-text">
+            <div class="brand-name" id="brandName">Simulateur</div>
+            <div class="brand-meta" id="brandMeta">Presentation 45 secondes</div>
+          </div>
+        </div>
+        <div class="step-badge">APERCU VIDEO</div>
+      </header>
+      <section class="step-body">
+        <p class="step-kicker">DEMONSTRATION PERSONNALISEE</p>
+        <h1 class="step-title">Votre simulateur de devis traiteur en 45 secondes</h1>
+        <p class="step-lead">Voyez comment vos futurs clients obtiennent une fourchette par convive apres avoir indique leur date, le nombre d'invites et leur numero de telephone.</p>
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" src="./video.mp4"></video>
+        </div>
+        <div class="cta-row">
+          <a href="./index.html" class="btn btn-primary cta-link">
+            <span>Tester votre simulateur en direct</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M5.5 3.5L10 8l-4.5 4.5" stroke-linecap="square" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <p class="shell-note">Demo personnalisee sans engagement</p>
+  </div>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.TRAITEUR_CONFIG;
+      if (!cfg) return;
+      const t = cfg.theme || {};
+      const root = document.documentElement;
+      if (t.accent) root.style.setProperty("--accent", t.accent);
+      if (t.accentHover) root.style.setProperty("--accent-hover", t.accentHover);
+      const c = cfg.company || {};
+      const nameEl = document.getElementById("brandName");
+      const metaEl = document.getElementById("brandMeta");
+      const markEl = document.getElementById("brandMark");
+      if (c.name && nameEl) nameEl.textContent = c.name;
+      if (c.city && metaEl) metaEl.textContent = c.city + " (" + c.department + ") · Presentation";
+      if (c.logoUrl && markEl) {
+        const img = document.createElement("img");
+        img.src = c.logoUrl;
+        img.alt = c.name;
+        markEl.textContent = "";
+        markEl.classList.add("has-logo");
+        markEl.appendChild(img);
+      } else if (c.name && markEl) {
+        markEl.textContent = c.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
+      }
+    })();
+  </script>
+</body>
+</html>
